@@ -2,19 +2,17 @@
 
 Uma solução *end-to-end* de Business Intelligence desenvolvida para analisar a **eficiência operacional, logística (SLA), financeira, de produtos e de satisfação de clientes** de um grande e-commerce brasileiro (**Bravo Marketplace**), utilizando o dataset público da **Olist**.
 
-<p align="center">
-  <img width="600" alt="img_dashboard_bravo_marketplace" src="INSERIR_LINK_DA_IMAGEM_PRINCIPAL" />
-</p>
+<p align="center"> <img width="768" height="431" alt="img_dashboard_powerbi" src="https://github.com/user-attachments/assets/88834d98-d1bc-412d-bde2-7e2c34b56336"/> </p>
 
 ---
 
 💡 **Experimente na prática!** Você não precisa baixar nenhuma base de dados para navegar no painel. Acesse a versão interativa diretamente na web pelo link abaixo:
 
-[`🌐 Acesse o Dashboard Interativo`](INSERIR_LINK_DO_POWER_BI_WEB)
+[`🌐 Acesse o Dashboard Interativo`](https://app.powerbi.com/view?r=eyJrIjoiOWVhMTdiNjgtN2FkZC00YzhhLWE1YTQtM2NjNzRlZTcxOTMyIiwidCI6IjliODhkOWRhLWYxN2QtNDgyYy1hZmQxLTU0M2IwYTMyYmI4MyJ9&pageName=97bafde0ce0154e9697a)
 
 [`📁 Acesse o Repositório no GitHub`](https://github.com/pauloviniciusrsouza/bravo-marketplace-olist-analytics.git)
 
-[`📽️ Assista ao Vídeo Demonstrativo no LinkedIn`](INSERIR_LINK_DO_VIDEO_LINKEDIN)
+[`📽️ Assista ao Vídeo Demonstrativo no YouTube`](INSERIR_LINK_DO_VIDEO)
 
 ---
 
@@ -38,9 +36,7 @@ Desenvolvi este **Dashboard Executivo e Interativo** no Power BI — abastecido 
 ### 🖌️ Prototipação e Identidade Visual
 Antes de construir os visuais no Power BI, planejei a estrutura de navegação lateral e os blocos analíticos no **Excalidraw**, apoiado por documentação e roteiro de SQL no **Notion** e acabamento de interface no **Canva**.
 
-<p align="center">
-  <img width="600" alt="img_excalidraw_bravo" src="INSERIR_LINK_DA_IMAGEM_EXCALIDRAW" />
-</p>
+<p align="center"> <img width="877" height="3664" alt="img_excalidraw_bravo" src="https://github.com/user-attachments/assets/583cdf1e-7d4d-411b-9e08-9ce156d07e9f"/> </p>
 
 ### 🧭 Estrutura de Páginas do Dashboard
 O relatório foi estruturado com navegação lateral contínua e ícones informativos (`i`) em KPIs e gráficos-chave:
