@@ -131,12 +131,6 @@ Os dados públicos utilizados neste projeto fazem parte do dataset **Brazilian E
 
 ---
 
-## 📋 7. Changelog
-
-* **22.12.2026** — Lançamento oficial do dashboard com as visões principais do projeto (Geral, Produtos, Financeira, Clientes, Logística e Head-to-Head).
-
----
-
 ## 👤 Autor
 
 **Paulo Vinícius R. Souza**, *Aspirante a Analista de Dados & Business Intelligence*
