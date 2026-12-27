@@ -12,7 +12,7 @@ Uma solução *end-to-end* de Business Intelligence desenvolvida para analisar a
 
 [`📁 Acesse o Repositório no GitHub`](https://github.com/pauloviniciusrsouza/bravo-marketplace-olist-analytics.git)
 
-[`📽️ Assista ao Vídeo Demonstrativo no YouTube`](INSERIR_LINK_DO_VIDEO)
+[`📽️ Assista ao Tour no YouTube`](https://youtu.be/h-nmVlPupj8?si=t4PGBTcQ0XEWEL7X)
 
 ---
 
