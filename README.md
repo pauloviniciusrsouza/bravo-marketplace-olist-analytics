@@ -2,7 +2,7 @@
 
 Uma solução *end-to-end* de Business Intelligence desenvolvida para analisar a **eficiência operacional, logística (SLA), financeira, de produtos e de satisfação de clientes** de um grande e-commerce brasileiro (**Bravo Marketplace**), utilizando o dataset público da **Olist**.
 
-<p align="center"> <img width="768" height="431" alt="img_dashboard_powerbi" src="https://github.com/user-attachments/assets/88834d98-d1bc-412d-bde2-7e2c34b56336"/> </p>
+<p align="center"> <img width="768" height="431" alt="Capa do projeto Bravo Marketplace" src="assets/capa-projeto.png"/> </p>
 
 ---
 
