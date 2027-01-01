@@ -2,7 +2,9 @@
 
 Uma solução *end-to-end* de Business Intelligence desenvolvida para analisar a **eficiência operacional, logística (SLA), financeira, de produtos e de satisfação de clientes** de um grande e-commerce brasileiro (**Bravo Marketplace**), utilizando o dataset público da **Olist**.
 
-<p align="center"> <img width="768" height="431" alt="Capa do projeto Bravo Marketplace" src="assets/capa-projeto.png"/> </p>
+<p align="center">
+  <img width="768" height="431" alt="Capa do projeto Bravo Marketplace" src="assets/capa-projeto.png"/>
+</p>
 
 ---
 
@@ -10,7 +12,7 @@ Uma solução *end-to-end* de Business Intelligence desenvolvida para analisar a
 
 [`🌐 Acesse o Dashboard Interativo`](https://app.powerbi.com/view?r=eyJrIjoiOWVhMTdiNjgtN2FkZC00YzhhLWE1YTQtM2NjNzRlZTcxOTMyIiwidCI6IjliODhkOWRhLWYxN2QtNDgyYy1hZmQxLTU0M2IwYTMyYmI4MyJ9&pageName=97bafde0ce0154e9697a)
 
-[`📁 Acesse o Repositório no GitHub`](https://github.com/pauloviniciusrsouza/bravo-marketplace-olist-analytics.git)
+[`📁 Acesse o Repositório no GitHub`](https://github.com/pauloviniciusrsouza/bravo-marketplace-olist-analytics)
 
 [`📽️ Assista ao Tour no YouTube`](https://youtu.be/h-nmVlPupj8?si=t4PGBTcQ0XEWEL7X)
 
@@ -20,7 +22,7 @@ Uma solução *end-to-end* de Business Intelligence desenvolvida para analisar a
 
 No mercado de e-commerce, equilibrar crescimento de receita com eficiência logística, controle de cancelamentos e satisfação do cliente é essencial para a sustentabilidade do negócio.
 
-Desenvolvi este **Dashboard Executivo e Interativo** no Power BI — abastecido por uma arquitetura dimensional modelada no **PostgreSQL** — para responder às seguintes perguntas estratégicas de negócio:
+Desenvolvi este **Dashboard Executivo e Interativo** no Power BI — apoiado por uma arquitetura relacional e dimensional modelada no **PostgreSQL** — para responder às seguintes perguntas estratégicas de negócio:
 
 * Qual é o panorama geral de faturamento, volume de pedidos, ticket médio e satisfação ao longo do tempo?
 * Quais categorias concentram o maior impacto comercial e quais geram maior perda por cancelamento?
@@ -31,12 +33,43 @@ Desenvolvi este **Dashboard Executivo e Interativo** no Power BI — abastecido 
 
 ---
 
-## 🎨 2. Design, Prototipação & Navegação
+## 📂 2. Estrutura do Repositório
+
+```text
+bravo-marketplace-olist-analytics/
+├── assets/
+│   ├── capa-projeto.png
+│   ├── evidencias-sql/
+│   └── prints-dashboard/
+├── docs/
+│   ├── dicionario-dados.md
+│   └── wireframes-excalidraw/
+│       ├── bravo-marketplace-wireframes.excalidraw
+│       └── bravo-marketplace-wireframes.png
+├── powerbi/
+│   └── README.md
+├── sql/
+│   ├── 01_criacao_tabelas.sql
+│   ├── 02_limpeza_tratamento.sql
+│   └── 03_views_star_schema.sql
+└── README.md
+```
+
+* **`sql/`**: Scripts de criação das tabelas (`01_criacao_tabelas.sql`), rotinas idempotentes de auditoria/deduplicação (`02_limpeza_tratamento.sql`) e *views* analíticas de referência (`03_views_star_schema.sql`).
+* **`docs/`**: [Dicionário de Dados](docs/dicionario-dados.md) com regras de negócio, métricas e protótipos navegáveis em `docs/wireframes-excalidraw/`.
+* **`powerbi/`**: Documentação e links para download dos arquivos `.pbit` e `.pbix` (hospedados no Google Drive devido ao limite de 25 MB do GitHub) em [`powerbi/README.md`](powerbi/README.md).
+* **`assets/`**: Capa do projeto, evidências das consultas SQL e capturas de tela do dashboard.
+
+---
+
+## 🎨 3. Design, Prototipação & Navegação
 
 ### 🖌️ Prototipação e Identidade Visual
-Antes de construir os visuais no Power BI, planejei a estrutura de navegação lateral e os blocos analíticos no **Excalidraw**, apoiado por documentação e roteiro de SQL no **Notion** e acabamento de interface no **Canva**.
+Antes de construir os visuais no Power BI, planejei a estrutura de navegação lateral e os blocos analíticos no **Excalidraw** (disponível em [`docs/wireframes-excalidraw/`](docs/wireframes-excalidraw/)), apoiado por documentação de regras de negócio no **Notion** e acabamento visual no **Canva**.
 
-<p align="center"> <img width="877" height="3664" alt="img_excalidraw_bravo" src="https://github.com/user-attachments/assets/583cdf1e-7d4d-411b-9e08-9ce156d07e9f"/> </p>
+<p align="center">
+  <img width="877" alt="Wireframes do projeto Bravo Marketplace no Excalidraw" src="docs/wireframes-excalidraw/bravo-marketplace-wireframes.png"/>
+</p>
 
 ### 🧭 Estrutura de Páginas do Dashboard
 O relatório foi estruturado com navegação lateral contínua e ícones informativos (`i`) em KPIs e gráficos-chave:
@@ -51,23 +84,24 @@ O relatório foi estruturado com navegação lateral contínua e ícones informa
 
 ---
 
-## 🏗️ 3. Arquitetura da Solução & Stack Técnica
+## 🏗️ 4. Arquitetura da Solução & Decisões Técnicas
 
-```
+```text
  ┌────────────────┐      ┌─────────────────────────┐      ┌──────────────────┐      ┌──────────────────┐
  │ Olist Dataset  │ ───> │ PostgreSQL (SQL Engine) │ ───> │ Modelagem        │ ───> │ Power BI         │
- │ (E-Commerce)   │      │ Limpeza & Views Analít. │      │ Star Schema      │      │ DAX & Dashboards │
+ │ (E-Commerce)   │      │ DDL, Auditoria & Views  │      │ Dimensional      │      │ DAX & Dashboards │
  └────────────────┘      └─────────────────────────┘      └──────────────────┘      └──────────────────┘
 ```
 
 ### 🛠️ Stack de Ferramentas
-* **PostgreSQL:** Limpeza, tratamento de dados, modelagem dimensional (**Star Schema**) e criação de *views* analíticas.
-* **Power BI (DAX & Power Query):** Desenvolvimento dos dashboards, navegação lateral, *bookmarks*, isolamento de filtros via *Editar Interações* e *tooltips* informativos.
+* **PostgreSQL:** Criação do schema relacional, integridade referencial, auditoria de qualidade, deduplicação e *views* analíticas.
+* **Power BI (DAX & Power Query):** Modelagem tabular, medidas DAX, navegação lateral, *bookmarks*, isolamento de filtros via *Editar Interações* e *tooltips* informativos.
 * **Excalidraw:** Wireframe e arquitetura de layout.
-* **Notion:** Documentação técnica, rascunhos de SQL, regras de negócio e roteiro.
+* **Notion:** Documentação técnica, regras de negócio e roteiro.
 * **Canva:** Apoio visual e identidade gráfica da interface.
 
-### 🧠 Destaques Técnicos no Power BI
+### 🧠 Decisões de Arquitetura & Destaques Técnicos
+* **Camada SQL vs. Modelo Importado no Power BI:** A pasta `sql/` documenta todo o ciclo de banco de dados — desde o DDL (`01_criacao_tabelas.sql`) e validações de integridade/deduplicação de CEP (`02_limpeza_tratamento.sql`) até as *views* analíticas (`03_views_star_schema.sql`). Já no arquivo `.pbix`, as *views* não utilizadas diretamente pelos visuais foram removidas durante a otimização do modelo, mantendo apenas as tabelas e relacionamentos necessários para garantir alta responsividade dinâmica aos filtros.
 * **Comparativo A/B (Head-to-Head) sem conflito:** Uso de **Editar Interações** para isolar os dois conjuntos de segmentadores (*Período A* e *Período B*), permitindo comparações independentes com eixos X fixos para evitar distorção visual de escala.
 * **Cards de Contexto Temporal dinâmicos:** Uso de `ISFILTERED` combinado com `FORMAT(..., "mmm/yyyy")` para exibir o intervalo ativo de forma limpa e permanecer em branco quando não há seleção.
 * **Reputação Regional & CSAT:** Classificação proporcional por estado separando boa reputação (notas 4 e 5) e má reputação (notas 1, 2 e 3).
@@ -75,9 +109,9 @@ O relatório foi estruturado com navegação lateral contínua e ícones informa
 
 ---
 
-## 📈 4. Principais KPIs & Resultados Encontrados
+## 📈 5. Principais KPIs & Resultados Encontrados
 
-Consolidado para o período completo analisado (**2016–2018**) na base da **Olist**:
+Consolidado para o período completo analisado (**2016–2018**) na base da **Olist** (definições completas em [`docs/dicionario-dados.md`](docs/dicionario-dados.md)):
 
 | Pilar | Métrica Executiva | Valor Apurado |
 | :--- | :--- | :---: |
@@ -98,7 +132,7 @@ Consolidado para o período completo analisado (**2016–2018**) na base da **Ol
 
 ---
 
-## 🛡️ 5. Origem dos Dados & Conformidade (LGPD)
+## 🛡️ 6. Origem dos Dados & Conformidade (LGPD)
 
 Os dados públicos utilizados neste projeto fazem parte do dataset **Brazilian E-Commerce Public Dataset by Olist**, amplamente reconhecido na comunidade de dados.
 
@@ -107,7 +141,7 @@ Os dados públicos utilizados neste projeto fazem parte do dataset **Brazilian E
 
 ---
 
-## ⚙️ 6. Como Replicar o Projeto
+## ⚙️ 7. Como Replicar o Projeto
 
 ### Pré-requisitos
 * PostgreSQL
@@ -120,14 +154,13 @@ Os dados públicos utilizados neste projeto fazem parte do dataset **Brazilian E
    cd bravo-marketplace-olist-analytics
    ```
 
-2. **Configurar o Banco de Dados:**
+2. **Configurar o Banco de Dados (Opcional para consulta em SQL):**
    * Importe os arquivos CSV do dataset da Olist para o PostgreSQL.
-   * Execute os scripts SQL disponíveis na pasta `/sql` para criar a estrutura dimensional e as *views* analíticas.
+   * Execute sequencialmente os scripts da pasta `sql/` (`01_criacao_tabelas.sql`, `02_limpeza_tratamento.sql` e `03_views_star_schema.sql`).
 
 3. **Abrir o Dashboard no Power BI:**
-   * Abra o arquivo `.pbix` na pasta `/pbix`.
-   * Atualize as credenciais de conexão da fonte PostgreSQL para o seu ambiente local (`Transform Data -> Data source settings`).
-   * Clique em **Refresh**.
+   * Baixe o arquivo `.pbix` (com dados) ou `.pbit` (template) pelos links disponíveis em [`powerbi/README.md`](powerbi/README.md).
+   * Caso deseje apontar para sua própria instância do PostgreSQL, atualize as credenciais em `Transform Data -> Data source settings` e clique em **Refresh**.
 
 ---
 
