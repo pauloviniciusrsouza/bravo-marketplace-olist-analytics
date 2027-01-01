@@ -16,6 +16,8 @@ Uma solução *end-to-end* de Business Intelligence desenvolvida para analisar a
 
 [`📽️ Assista ao Tour no YouTube`](https://youtu.be/h-nmVlPupj8?si=t4PGBTcQ0XEWEL7X)
 
+[`💼 Veja a Publicação no LinkedIn`](https://lnkd.in/p/dUqmKH4y)
+
 ---
 
 ## 📌 1. Visão Geral do Projeto
